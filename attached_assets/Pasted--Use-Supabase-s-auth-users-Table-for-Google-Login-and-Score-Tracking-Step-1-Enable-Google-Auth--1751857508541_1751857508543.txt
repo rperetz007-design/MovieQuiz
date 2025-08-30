@@ -1,0 +1,83 @@
+✅ Use Supabase's auth.users Table for Google Login and Score Tracking
+🔐 Step 1: Enable Google Auth Provider in Supabase
+Go to Supabase → Authentication → Providers → Google
+
+Enable the provider
+
+For development, Supabase gives you default credentials
+(you can add your own later in production)
+
+Click Save
+
+🔁 Step 2: Rely on auth.users for Identity
+When a user logs in via Google, Supabase automatically adds a row to auth.users containing:
+
+Column	Description
+id	Unique user ID (UUID)
+email	User’s email from Google
+user_metadata	Includes name, avatar_url, etc.
+created_at	When the user signed up
+
+You don’t need your own users table — you can just reference auth.users.
+
+🧩 Step 3: Update user_scores to Link to Supabase Auth Users
+Update your user_scores table to track the user_id from auth.users.id.
+
+sql
+Copy
+Edit
+ALTER TABLE public.user_scores
+ADD COLUMN user_id uuid REFERENCES auth.users(id) ON DELETE CASCADE;
+Now each answer can be tied directly to a real Supabase-authenticated user.
+
+💾 Step 4: Insert Score with user_id (Instead of username)
+Update your quiz logic to use the authenticated user’s ID when saving answers.
+
+Here’s how to get the current user in JavaScript (using Supabase client):
+
+js
+Copy
+Edit
+const { data: { user } } = await supabase.auth.getUser();
+
+await $.ajax({
+  url: `${supabaseUrl}/rest/v1/user_scores`,
+  method: "POST",
+  headers: {
+    apikey: supabaseKey,
+    Authorization: `Bearer ${supabaseKey}`,
+    "Content-Type": "application/json"
+  },
+  data: JSON.stringify({
+    user_id: user.id,
+    clip_id: currentClipId,
+    answer: selectedAnswer,
+    is_correct: selectedAnswer === correctAnswer
+  })
+});
+🔐 Step 5: Only Show Quiz If User is Authenticated
+You can check the login state like this:
+
+js
+Copy
+Edit
+async function checkLogin() {
+  const { data: { user } } = await supabase.auth.getUser();
+
+  if (user) {
+    console.log("Logged in as:", user.email);
+    sessionStorage.setItem("user_id", user.id);
+    startQuiz(); // your function to load the game
+  } else {
+    showLogin(); // show the login options
+  }
+}
+
+document.addEventListener("DOMContentLoaded", checkLogin);
+✅ Summary
+Feature	Status
+Use Supabase auth.users table	✅ (built-in, no setup)
+Enable Google login	✅ (Supabase provider)
+Store user scores per user	✅ user_id in user_scores
+Securely identify current user	✅ supabase.auth.getUser()
+

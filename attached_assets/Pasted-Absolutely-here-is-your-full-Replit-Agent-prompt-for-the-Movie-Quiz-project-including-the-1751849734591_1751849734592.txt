@@ -1,0 +1,161 @@
+Absolutely — here is your **full Replit Agent prompt** for the **Movie Quiz** project, including the clean jQuery + Supabase script you can copy and paste directly into Replit.
+
+---
+
+## ✅ Replit Agent Prompt for “Movie Quiz”
+
+---
+
+### 🧠 **Project Name**:
+
+**Movie Quiz**
+
+---
+
+### 🎯 **Project Description**:
+
+Build a web-based movie quiz game where users listen to 10-second movie clips and guess the correct movie title from five choices (1 correct + 4 incorrect). Each correct answer earns a point, and the game progresses through multiple clips. Data is loaded from an external database so clips can be added without modifying the code.
+
+---
+
+### 💻 **Target Platform**:
+
+* Web (Desktop and Mobile compatible)
+
+---
+
+### 🌐 **Operating Environment**:
+
+* Online only
+
+---
+
+### ☁️ **Hosting**:
+
+* Frontend hosted on **Replit**
+* Database hosted on **Supabase**
+
+---
+
+### 📊 **Database (Supabase)**:
+
+Use **Supabase** to store and manage all movie clip data.
+
+**Table Name**: `movie_clips`
+
+**Schema**:
+
+| Column Name     | Type    | Description                  |
+| --------------- | ------- | ---------------------------- |
+| `id`            | Integer | Primary Key, Auto Increment  |
+| `audio_url`     | Text    | Public URL to 10-second clip |
+| `correct_title` | Text    | Correct movie title          |
+| `level`         | Integer | Question level (1, 2, 3...)  |
+| `tags`          | Text\[] | Optional tags (e.g., genre)  |
+
+✅ Data will be managed directly in the Supabase dashboard — no code changes needed to add new clips.
+
+---
+
+### 🔐 **Supabase Access Configuration**:
+
+* **Supabase Project URL**:
+  `https://fbkfrodvdwrlgofcioju.supabase.co`
+
+* **anon Public API Key**:
+
+```
+eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZia2Zyb2R2ZHdybGdvZmNpb2p1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTE4NDY5NjgsImV4cCI6MjA2NzQyMjk2OH0.OLZ_016-8aAN_vYFyZvArK8xD6uTvZzHRbMI97nKlow
+```
+
+---
+
+### 🎨 **Interface Style**:
+
+* Clean, modern, colorful — inspired by Google's minimal design.
+* Built with **jQuery** for simplicity.
+
+---
+
+### 📦 **Features Required**:
+
+* Fetch movie clips dynamically from Supabase
+* Play audio clips
+* Display movie title and level for each clip
+* Future extensions: multiple choice quiz, scoring, leaderboard, user accounts
+
+---
+
+### 📜 **Include This Script in the Replit Project (Copy & Paste)**
+
+Paste this into the HTML file (e.g., `index.html`) inside `<body>`:
+
+```html
+<!-- jQuery from CDN -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<!-- Movie Quiz Logic -->
+<script>
+  const supabaseUrl = 'https://fbkfrodvdwrlgofcioju.supabase.co';
+  const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZia2Zyb2R2ZHdybGdvZmNpb2p1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTE4NDY5NjgsImV4cCI6MjA2NzQyMjk2OH0.OLZ_016-8aAN_vYFyZvArK8xD6uTvZzHRbMI97nKlow';
+
+  function fetchMovieClips() {
+    $.ajax({
+      url: `${supabaseUrl}/rest/v1/movie_clips?select=*`,
+      method: 'GET',
+      headers: {
+        apikey: supabaseKey,
+        Authorization: `Bearer ${supabaseKey}`
+      },
+      success: function (data) {
+        displayClips(data);
+      },
+      error: function (err) {
+        console.error("Error loading clips:", err);
+      }
+    });
+  }
+
+  function displayClips(clips) {
+    const container = $('#quiz-container');
+    container.empty();
+
+    clips.forEach((clip, index) => {
+      const block = `
+        <div class="clip-block">
+          <h3>Clip ${index + 1}</h3>
+          <audio controls src="${clip.audio_url}"></audio>
+          <p><strong>Correct Title:</strong> ${clip.correct_title}</p>
+          <p><strong>Level:</strong> ${clip.level || 'N/A'}</p>
+        </div>
+        <hr />
+      `;
+      container.append(block);
+    });
+  }
+
+  $(document).ready(() => {
+    fetchMovieClips();
+  });
+</script>
+
+<!-- Display Area -->
+<div id="quiz-container"></div>
+```
+
+---
+
+### 🌍 **Language Preferences**:
+
+* Replit Agent Interaction: English
+* App Interface: English (future support for Spanish & French)
+
+---
+
+Let me know when you're ready to:
+
+* Add quiz logic (5 options, score tracking)
+* Add user authentication or leaderboard
+* Switch to React or use Supabase Auth
+
+I'm ready to help with the next step whenever you are.
